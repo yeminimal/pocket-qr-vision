@@ -11,6 +11,7 @@ import {
 import appCss from "../styles.css?url";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
+import { SiteBreadcrumbs } from "@/components/site/SiteBreadcrumbs";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -185,6 +186,7 @@ function RootComponent() {
       <div className="flex min-h-dvh flex-col bg-background text-foreground">
         <Navbar />
         <div className="flex-1">
+          <SiteBreadcrumbs />
           <Outlet />
         </div>
         <Footer />

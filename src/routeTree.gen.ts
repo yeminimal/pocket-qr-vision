@@ -33,6 +33,7 @@ import { Route as DocsSafetyLayerRouteImport } from './routes/docs.safety-layer'
 import { Route as DocsGettingStartedRouteImport } from './routes/docs.getting-started'
 import { Route as DocsExamplesRouteImport } from './routes/docs.examples'
 import { Route as DocsApiRouteImport } from './routes/docs.api'
+import { Route as BlogScanQrCodeFromPhotoRouteImport } from './routes/blog.scan-qr-code-from-photo'
 import { Route as BlogQrPhishingGuideRouteImport } from './routes/blog.qr-phishing-guide'
 
 const SupportRoute = SupportRouteImport.update({
@@ -156,6 +157,11 @@ const DocsApiRoute = DocsApiRouteImport.update({
   path: '/docs/api',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogScanQrCodeFromPhotoRoute = BlogScanQrCodeFromPhotoRouteImport.update({
+  id: '/blog/scan-qr-code-from-photo',
+  path: '/blog/scan-qr-code-from-photo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogQrPhishingGuideRoute = BlogQrPhishingGuideRouteImport.update({
   id: '/blog/qr-phishing-guide',
   path: '/blog/qr-phishing-guide',
@@ -170,6 +176,7 @@ export interface FileRoutesByFullPath {
   '/scanner': typeof ScannerRoute
   '/support': typeof SupportRoute
   '/blog/qr-phishing-guide': typeof BlogQrPhishingGuideRoute
+  '/blog/scan-qr-code-from-photo': typeof BlogScanQrCodeFromPhotoRoute
   '/docs/api': typeof DocsApiRoute
   '/docs/examples': typeof DocsExamplesRoute
   '/docs/getting-started': typeof DocsGettingStartedRoute
@@ -197,6 +204,7 @@ export interface FileRoutesByTo {
   '/scanner': typeof ScannerRoute
   '/support': typeof SupportRoute
   '/blog/qr-phishing-guide': typeof BlogQrPhishingGuideRoute
+  '/blog/scan-qr-code-from-photo': typeof BlogScanQrCodeFromPhotoRoute
   '/docs/api': typeof DocsApiRoute
   '/docs/examples': typeof DocsExamplesRoute
   '/docs/getting-started': typeof DocsGettingStartedRoute
@@ -225,6 +233,7 @@ export interface FileRoutesById {
   '/scanner': typeof ScannerRoute
   '/support': typeof SupportRoute
   '/blog/qr-phishing-guide': typeof BlogQrPhishingGuideRoute
+  '/blog/scan-qr-code-from-photo': typeof BlogScanQrCodeFromPhotoRoute
   '/docs/api': typeof DocsApiRoute
   '/docs/examples': typeof DocsExamplesRoute
   '/docs/getting-started': typeof DocsGettingStartedRoute
@@ -254,6 +263,7 @@ export interface FileRouteTypes {
     | '/scanner'
     | '/support'
     | '/blog/qr-phishing-guide'
+    | '/blog/scan-qr-code-from-photo'
     | '/docs/api'
     | '/docs/examples'
     | '/docs/getting-started'
@@ -281,6 +291,7 @@ export interface FileRouteTypes {
     | '/scanner'
     | '/support'
     | '/blog/qr-phishing-guide'
+    | '/blog/scan-qr-code-from-photo'
     | '/docs/api'
     | '/docs/examples'
     | '/docs/getting-started'
@@ -308,6 +319,7 @@ export interface FileRouteTypes {
     | '/scanner'
     | '/support'
     | '/blog/qr-phishing-guide'
+    | '/blog/scan-qr-code-from-photo'
     | '/docs/api'
     | '/docs/examples'
     | '/docs/getting-started'
@@ -336,6 +348,7 @@ export interface RootRouteChildren {
   ScannerRoute: typeof ScannerRoute
   SupportRoute: typeof SupportRoute
   BlogQrPhishingGuideRoute: typeof BlogQrPhishingGuideRoute
+  BlogScanQrCodeFromPhotoRoute: typeof BlogScanQrCodeFromPhotoRoute
   DocsApiRoute: typeof DocsApiRoute
   DocsExamplesRoute: typeof DocsExamplesRoute
   DocsGettingStartedRoute: typeof DocsGettingStartedRoute
@@ -526,6 +539,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsApiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/scan-qr-code-from-photo': {
+      id: '/blog/scan-qr-code-from-photo'
+      path: '/blog/scan-qr-code-from-photo'
+      fullPath: '/blog/scan-qr-code-from-photo'
+      preLoaderRoute: typeof BlogScanQrCodeFromPhotoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/qr-phishing-guide': {
       id: '/blog/qr-phishing-guide'
       path: '/blog/qr-phishing-guide'
@@ -544,6 +564,7 @@ const rootRouteChildren: RootRouteChildren = {
   ScannerRoute: ScannerRoute,
   SupportRoute: SupportRoute,
   BlogQrPhishingGuideRoute: BlogQrPhishingGuideRoute,
+  BlogScanQrCodeFromPhotoRoute: BlogScanQrCodeFromPhotoRoute,
   DocsApiRoute: DocsApiRoute,
   DocsExamplesRoute: DocsExamplesRoute,
   DocsGettingStartedRoute: DocsGettingStartedRoute,
