@@ -6,8 +6,8 @@ URL safety checks are heuristic, not a guarantee that a destination is safe; the
 
 ## Main pages
 
-- [Home](https://tryseeqr.vercel.app/): Overview of Seeqr.
-- [Scanner](https://tryseeqr.vercel.app/scanner): Scan QR codes in the web app.
+- [QR image scanner](https://tryseeqr.vercel.app/): Decode QR codes from images in the browser.
+- [URL scanner](https://tryseeqr.vercel.app/scanner): Check a URL for heuristic risk signals.
 - [About](https://tryseeqr.vercel.app/about): About Seeqr.
 - [Support](https://tryseeqr.vercel.app/support): Get help.
 

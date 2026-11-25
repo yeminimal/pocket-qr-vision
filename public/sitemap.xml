@@ -5,10 +5,7 @@
   <url><loc>https://tryseeqr.vercel.app/scanner</loc></url>
   <url><loc>https://tryseeqr.vercel.app/support</loc></url>
   <url><loc>https://tryseeqr.vercel.app/blog</loc></url>
-  <url>
-    <loc>https://tryseeqr.vercel.app/blog/qr-phishing-guide</loc>
-    <lastmod>2026-11-26</lastmod>
-  </url>
+  <url><loc>https://tryseeqr.vercel.app/blog/qr-phishing-guide</loc></url>
   <url>
     <loc>https://tryseeqr.vercel.app/blog/scan-qr-code-from-photo</loc>
     <lastmod>2026-11-26</lastmod>

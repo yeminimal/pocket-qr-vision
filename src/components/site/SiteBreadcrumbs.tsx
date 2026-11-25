@@ -16,7 +16,7 @@ const pages: Record<string, Page> = {
     parent: "/blog",
   },
   "/blog/scan-qr-code-from-photo": {
-    label: "Scan a QR code from a photo",
+    label: "How to Scan a QR Code from a Photo or Screenshot",
     path: "/blog/scan-qr-code-from-photo",
     parent: "/blog",
   },
@@ -91,7 +91,7 @@ export function SiteBreadcrumbs() {
       "@type": "ListItem",
       position: index + 1,
       name: item.label,
-      item: `${SITE_URL}${item.path === "/" ? "" : item.path}`,
+      item: `${SITE_URL}${item.path}`,
     })),
   };
 
@@ -100,7 +100,7 @@ export function SiteBreadcrumbs() {
       <nav aria-label="Breadcrumb" className="mx-auto w-full max-w-6xl px-4 pt-6">
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
           {trail.map((item, index) => (
-            <li key={item.path} className="flex min-w-0 items-center gap-2">
+            <li key={item.path} className="flex min-w-0 max-w-full items-center gap-2">
               {index > 0 && <span aria-hidden="true">/</span>}
               {index === trail.length - 1 ? (
                 <span aria-current="page" className="break-words text-foreground">

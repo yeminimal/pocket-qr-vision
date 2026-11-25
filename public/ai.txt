@@ -5,7 +5,10 @@ Seeqr is a web-based QR code scanner. QR decoding happens locally in the browser
 URL safety reports may be cached locally for 24 hours. Offline use requires the page and resources to have already been loaded. The share target temporarily uses a cache for shared content. There is no known implemented Seeqr SDK or API service.
 
 - Website: https://tryseeqr.vercel.app/
-- Scanner: https://tryseeqr.vercel.app/scanner
+- QR image scanner: https://tryseeqr.vercel.app/
+- URL safety scanner: https://tryseeqr.vercel.app/scanner
+- Blog: https://tryseeqr.vercel.app/blog
+- Support: https://tryseeqr.vercel.app/support
 - Documentation: https://tryseeqr.vercel.app/docs
 - Safety layer: https://tryseeqr.vercel.app/docs/safety-layer
 - More links: https://tryseeqr.vercel.app/llms.txt
