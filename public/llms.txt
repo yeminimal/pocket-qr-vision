@@ -2,7 +2,15 @@
 
 > Seeqr is a web-based QR code scanner that decodes QR codes locally and applies local heuristic checks to URLs.
 
-URL safety checks are heuristic, not a guarantee that a destination is safe; they do not provide live threat intelligence or malware verification. URL safety reports may be cached locally for 24 hours. Offline use requires the page and its resources to have already been loaded. The share target temporarily uses a cache for shared content. There is no known implemented Seeqr SDK or API service.
+## How it works
+
+Choose up to five JPEG, PNG, or WebP images, then scan them to read their QR codes. Images are decoded in the browser without a camera or image upload. Review the decoded content and optionally check URLs for risk signals before opening them. This can help with codes received through messaging apps, payment requests, documents, shipping materials, and event tickets; decoding does not establish authenticity.
+
+## Privacy and security
+
+URL safety checks use local heuristics and do not guarantee that a destination is safe; they do not provide live threat intelligence or malware verification. URL safety reports may be cached locally for 24 hours. Offline use requires the page and its resources to have already been loaded. The share target temporarily uses a cache for shared content.
+
+The consumer scanner is free. Dedicated developer SDK and API references are not currently available on this site; the documentation below describes the scanner and safety checks.
 
 ## Main pages
 

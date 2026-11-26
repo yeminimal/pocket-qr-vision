@@ -73,9 +73,15 @@ function getBreadcrumbs(pathname: string): Breadcrumb[] {
   const page = Object.hasOwn(pages, path) ? pages[path] : undefined;
   if (!page) return [];
 
-  const trail: Breadcrumb[] = [{ label: "Home", path: "/" }];
-  if (page.parent) trail.push(pages[page.parent]);
-  trail.push(page);
+  const trail: Breadcrumb[] = [];
+  const visited = new Set<string>();
+  let current: Page | undefined = page;
+  while (current && !visited.has(current.path)) {
+    visited.add(current.path);
+    trail.unshift(current);
+    current = current.parent ? pages[current.parent] : undefined;
+  }
+  trail.unshift({ label: "Home", path: "/" });
   return trail;
 }
 
