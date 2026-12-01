@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as ScannerRouteImport } from './routes/scanner'
+import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as AboutRouteImport } from './routes/about'
@@ -44,6 +45,11 @@ const SupportRoute = SupportRouteImport.update({
 const ScannerRoute = ScannerRouteImport.update({
   id: '/scanner',
   path: '/scanner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewsRoute = ReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -173,6 +179,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/app': typeof AppRoute
   '/pricing': typeof PricingRoute
+  '/reviews': typeof ReviewsRoute
   '/scanner': typeof ScannerRoute
   '/support': typeof SupportRoute
   '/blog/qr-phishing-guide': typeof BlogQrPhishingGuideRoute
@@ -201,6 +208,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/app': typeof AppRoute
   '/pricing': typeof PricingRoute
+  '/reviews': typeof ReviewsRoute
   '/scanner': typeof ScannerRoute
   '/support': typeof SupportRoute
   '/blog/qr-phishing-guide': typeof BlogQrPhishingGuideRoute
@@ -230,6 +238,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/app': typeof AppRoute
   '/pricing': typeof PricingRoute
+  '/reviews': typeof ReviewsRoute
   '/scanner': typeof ScannerRoute
   '/support': typeof SupportRoute
   '/blog/qr-phishing-guide': typeof BlogQrPhishingGuideRoute
@@ -260,6 +269,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/app'
     | '/pricing'
+    | '/reviews'
     | '/scanner'
     | '/support'
     | '/blog/qr-phishing-guide'
@@ -288,6 +298,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/app'
     | '/pricing'
+    | '/reviews'
     | '/scanner'
     | '/support'
     | '/blog/qr-phishing-guide'
@@ -316,6 +327,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/app'
     | '/pricing'
+    | '/reviews'
     | '/scanner'
     | '/support'
     | '/blog/qr-phishing-guide'
@@ -345,6 +357,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AppRoute: typeof AppRoute
   PricingRoute: typeof PricingRoute
+  ReviewsRoute: typeof ReviewsRoute
   ScannerRoute: typeof ScannerRoute
   SupportRoute: typeof SupportRoute
   BlogQrPhishingGuideRoute: typeof BlogQrPhishingGuideRoute
@@ -383,6 +396,13 @@ declare module '@tanstack/react-router' {
       path: '/scanner'
       fullPath: '/scanner'
       preLoaderRoute: typeof ScannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reviews': {
+      id: '/reviews'
+      path: '/reviews'
+      fullPath: '/reviews'
+      preLoaderRoute: typeof ReviewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -561,6 +581,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AppRoute: AppRoute,
   PricingRoute: PricingRoute,
+  ReviewsRoute: ReviewsRoute,
   ScannerRoute: ScannerRoute,
   SupportRoute: SupportRoute,
   BlogQrPhishingGuideRoute: BlogQrPhishingGuideRoute,

@@ -18,6 +18,7 @@ The consumer scanner is free. Dedicated developer SDK and API references are not
 - [URL scanner](https://tryseeqr.vercel.app/scanner): Check a URL for heuristic risk signals.
 - [About](https://tryseeqr.vercel.app/about): About Seeqr.
 - [Support](https://tryseeqr.vercel.app/support): Get help.
+- [Reviews](https://tryseeqr.vercel.app/reviews): Selected comments from the Product Hunt launch.
 
 ## Documentation
 

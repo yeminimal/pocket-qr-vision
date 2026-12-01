@@ -9,6 +9,7 @@ URL safety reports may be cached locally for 24 hours. Offline use requires the 
 - URL safety scanner: https://tryseeqr.vercel.app/scanner
 - Blog: https://tryseeqr.vercel.app/blog
 - Support: https://tryseeqr.vercel.app/support
+- Reviews: https://tryseeqr.vercel.app/reviews
 - Documentation: https://tryseeqr.vercel.app/docs
 - Safety layer: https://tryseeqr.vercel.app/docs/safety-layer
 - More links: https://tryseeqr.vercel.app/llms.txt

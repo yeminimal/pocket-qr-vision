@@ -9,6 +9,7 @@ const pages: Record<string, Page> = {
   "/about": { label: "About", path: "/about" },
   "/scanner": { label: "Scan URL", path: "/scanner" },
   "/support": { label: "Support", path: "/support" },
+  "/reviews": { label: "Reviews", path: "/reviews" },
   "/blog": { label: "Blog", path: "/blog" },
   "/blog/qr-phishing-guide": {
     label: "The complete guide to QR phishing (quishing)",

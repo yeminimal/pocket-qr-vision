@@ -46,6 +46,49 @@ export const Route = createFileRoute("/blog/scan-qr-code-from-photo")({
             mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
           }),
         },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "HowTo",
+            name: "How to scan a QR code from a photo or screenshot",
+            description:
+              "Decode a QR code from a saved image using Seeqr, without a camera, app, or account.",
+            step: [
+              {
+                "@type": "HowToStep",
+                position: 1,
+                name: "Open Seeqr in your browser",
+                text: "Visit the Seeqr scanner on your phone or laptop. There is no app to download and no account to create.",
+                url: SITE_URL,
+              },
+              {
+                "@type": "HowToStep",
+                position: 2,
+                name: "Upload your image",
+                text: "Select or drop a JPG, PNG, or WebP photo or screenshot. You can add up to five images, each up to 10 MB.",
+              },
+              {
+                "@type": "HowToStep",
+                position: 3,
+                name: "Get the decoded result",
+                text: "Select the scan button. Seeqr processes the images locally in your browser and shows any decoded content it finds.",
+              },
+              {
+                "@type": "HowToStep",
+                position: 4,
+                name: "Verify before you act",
+                text: "Review the result. Optional local URL checks can show potential risk signals but cannot guarantee a link is safe.",
+              },
+              {
+                "@type": "HowToStep",
+                position: 5,
+                name: "Copy, open, or share",
+                text: "Copy the decoded result, open a URL, or share it when your browser supports sharing.",
+              },
+            ],
+          }),
+        },
       ],
     };
   },
