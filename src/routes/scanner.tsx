@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { usePostHog } from "@posthog/react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -19,6 +20,7 @@ function UrlScannerPage() {
   const [url, setUrl] = useState("");
   const [report, setReport] = useState<SafetyReport | null>(null);
   const [loading, setLoading] = useState(false);
+  const posthog = usePostHog();
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,6 +30,8 @@ function UrlScannerPage() {
     setReport(null);
     try {
       setReport(await checkUrlSafety(value));
+      posthog.capture("url_safety_check_completed", { source: "manual_url" });
+      posthog.logger.info("URL safety check completed", { check_source: "manual_url" });
     } finally {
       setLoading(false);
     }

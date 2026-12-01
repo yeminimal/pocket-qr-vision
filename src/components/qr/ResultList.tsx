@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { usePostHog } from "@posthog/react";
 import { Copy, Check, ExternalLink, ShieldCheck, Share2, Type, Link as LinkIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SafetyBadge } from "@/components/qr/SafetyBadge";
@@ -15,12 +16,14 @@ function CodeRow({ label, data }: { label: string; data: string }) {
   const [copied, setCopied] = useState(false);
   const [report, setReport] = useState<SafetyReport | null>(null);
   const [checking, setChecking] = useState(false);
+  const posthog = usePostHog();
   const url = isUrl(data);
   const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(data);
+      posthog.capture("qr_result_copied", { content_type: url ? "url" : "text" });
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
     } catch {
@@ -32,6 +35,8 @@ function CodeRow({ label, data }: { label: string; data: string }) {
     setChecking(true);
     try {
       setReport(await checkUrlSafety(data));
+      posthog.capture("url_safety_check_completed", { source: "decoded_qr" });
+      posthog.logger.info("URL safety check completed", { check_source: "decoded_qr" });
     } finally {
       setChecking(false);
     }
