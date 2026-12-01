@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { usePostHog } from "@posthog/react";
 import { Loader2, RotateCcw, ScanLine } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dropzone } from "@/components/qr/Dropzone";
@@ -26,6 +27,7 @@ export function Scanner() {
   const [error, setError] = useState<string | null>(null);
   const [showReview, setShowReview] = useState(false);
   const handledShare = useRef(false);
+  const posthog = usePostHog();
 
   const addFiles = useCallback((incoming: File[]) => {
     setError(null);
@@ -65,7 +67,7 @@ export function Scanner() {
   };
 
   const scanAll = useCallback(
-    async (queue: PickedFile[]) => {
+    async (queue: PickedFile[], source: "manual_upload" | "shared_image") => {
       if (!queue.length) return;
       setError(null);
       const results: ScanResult[] = [];
@@ -84,11 +86,25 @@ export function Scanner() {
         }
       }
       setPhase({ kind: "done", results });
+      const filesWithQrCodes = results.filter((result) => result.codes.length > 0).length;
+      const qrCodesDetected = results.reduce((total, result) => total + result.codes.length, 0);
+      posthog.capture("qr_scan_completed", {
+        source,
+        files_scanned: queue.length,
+        files_with_qr_codes: filesWithQrCodes,
+        qr_codes_detected: qrCodesDetected,
+      });
+      posthog.logger.info("QR scan completed", {
+        scan_source: source,
+        files_scanned: queue.length,
+        files_with_qr_codes: filesWithQrCodes,
+        qr_codes_detected: qrCodesDetected,
+      });
       if (results.some((r) => r.codes.length) && !reviewPromptIsCoolingDown()) {
         setShowReview(true);
       }
     },
-    [],
+    [posthog],
   );
 
   useEffect(() => {
@@ -109,7 +125,7 @@ export function Scanner() {
         previewUrl: URL.createObjectURL(file),
       };
       setFiles([picked]);
-      await scanAll([picked]);
+      await scanAll([picked], "shared_image");
     })();
   }, [scanAll]);
 
@@ -140,7 +156,13 @@ export function Scanner() {
         )}
 
         {phase.kind === "idle" && files.length > 0 && (
-          <Button onClick={() => scanAll(files)} className="min-h-12 w-full gap-2 text-[15px]">
+          <Button
+            onClick={() => {
+              posthog.capture("qr_scan_started", { files_selected: files.length });
+              void scanAll(files, "manual_upload");
+            }}
+            className="min-h-12 w-full gap-2 text-[15px]"
+          >
             <ScanLine className="h-4 w-4" />
             Scan {files.length === 1 ? "1 photo" : `all ${files.length} photos`}
           </Button>

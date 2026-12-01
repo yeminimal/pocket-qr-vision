@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { usePostHog } from "@posthog/react";
 import { Star, X } from "lucide-react";
 
 const KEY = "seeqr-review-dismissed-at";
@@ -25,6 +26,7 @@ export function ReviewPrompt({ onClose }: { onClose: () => void }) {
   const [visible, setVisible] = useState(false);
   const [rating, setRating] = useState(0);
   const [sent, setSent] = useState(false);
+  const posthog = usePostHog();
 
   useEffect(() => {
     const t = setTimeout(() => setVisible(true), 2500);
@@ -38,6 +40,7 @@ export function ReviewPrompt({ onClose }: { onClose: () => void }) {
   };
 
   const rate = (value: number) => {
+    posthog.capture("scan_review_submitted", { rating: value });
     setRating(value);
     setSent(true);
     markDismissed();

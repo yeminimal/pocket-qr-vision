@@ -1,4 +1,6 @@
+import { PostHogProvider, usePostHog } from "@posthog/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useEffect } from "react";
 import {
   Outlet,
   Link,
@@ -36,8 +38,13 @@ function NotFoundComponent() {
 }
 
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
-  console.error(error);
+  const posthog = usePostHog();
   const router = useRouter();
+
+  useEffect(() => {
+    posthog.captureException(error);
+    console.error(error);
+  }, [error, posthog]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -163,14 +170,51 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+const posthogToken = import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN;
+const posthogHost = import.meta.env.VITE_PUBLIC_POSTHOG_HOST;
+
 function RootShell({ children }: { children: React.ReactNode }) {
+  let content = children;
+
+  if (!posthogToken || !posthogHost) {
+    const missingVariable = posthogToken
+      ? "VITE_PUBLIC_POSTHOG_HOST"
+      : "VITE_PUBLIC_POSTHOG_PROJECT_TOKEN";
+    const message = `${missingVariable} variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once ${missingVariable} is configured`;
+
+    if (import.meta.env.DEV) {
+      if (typeof window === "undefined") {
+        console.warn(message);
+      } else {
+        throw new Error(message);
+      }
+    }
+  } else {
+    content = (
+      <PostHogProvider
+        apiKey={posthogToken}
+        options={{
+          api_host: posthogHost,
+          capture_exceptions: true,
+          debug: import.meta.env.DEV,
+          logs: {
+            serviceName: "seeqr-web",
+            environment: import.meta.env.MODE,
+          },
+        }}
+      >
+        {children}
+      </PostHogProvider>
+    );
+  }
+
   return (
     <html lang="en" className="dark">
       <head>
         <HeadContent />
       </head>
       <body>
-        {children}
+        {content}
         <Scripts />
       </body>
     </html>
