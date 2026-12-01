@@ -13,6 +13,7 @@ import {
 import appCss from "../styles.css?url";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
+import { SiteBreadcrumbs } from "@/components/site/SiteBreadcrumbs";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -49,9 +50,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-light tracking-tight text-foreground">
-          This page didn't load
-        </h1>
+        <h1 className="text-xl font-light tracking-tight text-foreground">This page didn't load</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Something went wrong on our end. You can try refreshing or head back home.
         </p>
@@ -79,90 +78,87 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-  meta: [
-  { charSet: "utf-8" },
-  { name: "viewport", content: "width=device-width, initial-scale=1" },
+    meta: [
+      { charSet: "utf-8" },
+      { name: "viewport", content: "width=device-width, initial-scale=1" },
 
-  // Primary metadata
-  { title: "SeeQR – Free Offline QR Code Scanner for low end devices" },
-  {
-    name: "description",
-    content:
-      "Scan QR codes offline automatically without cameras.",
-  },
-  { name: "author", content: "Williams Olayemi Martins" },
-  { name: "application-name", content: "SeeQR" },
-  { name: "robots", content: "index, follow" },
-  { name: "theme-color", content: "#14161a" },
+      // Primary metadata
+      { title: "SeeQR – Free Offline QR Code Scanner for low end devices" },
+      {
+        name: "description",
+        content: "Scan QR codes offline automatically without cameras.",
+      },
+      { name: "author", content: "Williams Olayemi Martins" },
+      { name: "application-name", content: "SeeQR" },
+      { name: "robots", content: "index, follow" },
+      { name: "theme-color", content: "#14161a" },
 
-  // Open Graph
-  {
-    property: "og:title",
-    content: "SeeQR – Free Offline QR Code Scanner for low end devices",
-  },
-  {
-    property: "og:description",
-    content:
-      "SeeQR – Free Offline QR Code Scanner for low end devices.",
-  },
-  { property: "og:type", content: "website" },
-  { property: "og:site_name", content: "SeeQR" },
-  { property: "og:url", content: "https://tryseeqr.vercel.app" },
-  { property: "og:locale", content: "en_US" },
-  {
-    property: "og:image",
-    content: "https://tryseeqr.vercel.app/og-image.png",
-  },
+      // Open Graph
+      {
+        property: "og:title",
+        content: "SeeQR – Free Offline QR Code Scanner for low end devices",
+      },
+      {
+        property: "og:description",
+        content: "SeeQR – Free Offline QR Code Scanner for low end devices.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "SeeQR" },
+      { property: "og:url", content: "https://tryseeqr.vercel.app" },
+      { property: "og:locale", content: "en_US" },
+      {
+        property: "og:image",
+        content: "https://tryseeqr.vercel.app/og-image.png",
+      },
 
-  // Twitter
-  { name: "twitter:card", content: "summary_large_image" },
-  {
-    name: "twitter:title",
-    content: "SeeQR – Free Offline QR Code Scanner for low end devices",
-  },
-  {
-    name: "twitter:description",
-    content:
-      "Scan QR codes offline in seconds.",
-  },
-  {
-    name: "twitter:image",
-    content: "https://tryseeqr.vercel.app/og-image.png",
-  },
-  {
-    name: "twitter:site", content:"@tryseeqr"
-  },
-
-],
+      // Twitter
+      { name: "twitter:card", content: "summary_large_image" },
+      {
+        name: "twitter:title",
+        content: "SeeQR – Free Offline QR Code Scanner for low end devices",
+      },
+      {
+        name: "twitter:description",
+        content: "Scan QR codes offline in seconds.",
+      },
+      {
+        name: "twitter:image",
+        content: "https://tryseeqr.vercel.app/og-image.png",
+      },
+      {
+        name: "twitter:site",
+        content: "@tryseeqr",
+      },
+    ],
     links: [
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=Geist+Mono:wght@400;500&display=swap",
-  },
-  {
-    rel: "stylesheet",
-    href: appCss,
-  },
-  {
-    rel: "icon",
-    href: "/favicon.ico",
-  },
-  {
-    rel: "icon",
-    type: "image/svg+xml",
-    href: "/favicon.svg",
-  },
-  {
-    rel: "apple-touch-icon",
-    href: "/apple-touch-icon.png",
-  },
-  {
-    rel: "manifest",
-    href: "/manifest.json",
-  },
-],
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=Geist+Mono:wght@400;500&display=swap",
+      },
+      {
+        rel: "stylesheet",
+        href: appCss,
+      },
+      {
+        rel: "icon",
+        href: "/favicon.ico",
+      },
+      {
+        rel: "icon",
+        type: "image/svg+xml",
+        href: "/favicon.svg",
+      },
+      {
+        rel: "apple-touch-icon",
+        href: "/apple-touch-icon.png",
+      },
+      {
+        rel: "manifest",
+        href: "/manifest.json",
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -229,6 +225,7 @@ function RootComponent() {
       <div className="flex min-h-dvh flex-col bg-background text-foreground">
         <Navbar />
         <div className="flex-1">
+          <SiteBreadcrumbs />
           <Outlet />
         </div>
         <Footer />

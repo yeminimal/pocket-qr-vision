@@ -9,50 +9,37 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SupportRouteImport } from './routes/support'
-import { Route as ScannerRouteImport } from './routes/scanner'
-import { Route as PricingRouteImport } from './routes/pricing'
-import { Route as AppRouteImport } from './routes/app'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as UseCasesIndexRouteImport } from './routes/use-cases.index'
-import { Route as FeaturesIndexRouteImport } from './routes/features.index'
-import { Route as DocsIndexRouteImport } from './routes/docs.index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AppRouteImport } from './routes/app'
+import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as ReviewsRouteImport } from './routes/reviews'
+import { Route as ScannerRouteImport } from './routes/scanner'
+import { Route as SupportRouteImport } from './routes/support'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
-import { Route as VsGoogleVisionRouteImport } from './routes/vs.google-vision'
-import { Route as VsAwsRekognitionRouteImport } from './routes/vs.aws-rekognition'
-import { Route as UseCasesPaymentsRouteImport } from './routes/use-cases.payments'
-import { Route as UseCasesEventsRouteImport } from './routes/use-cases.events'
-import { Route as UseCasesEcommerceRouteImport } from './routes/use-cases.ecommerce'
-import { Route as UseCasesDocumentsRouteImport } from './routes/use-cases.documents'
-import { Route as FeaturesQrDetectionRouteImport } from './routes/features.qr-detection'
-import { Route as FeaturesPrivacyFirstRouteImport } from './routes/features.privacy-first'
-import { Route as FeaturesPhishingDetectionRouteImport } from './routes/features.phishing-detection'
-import { Route as DocsSdkRouteImport } from './routes/docs.sdk'
-import { Route as DocsSafetyLayerRouteImport } from './routes/docs.safety-layer'
-import { Route as DocsGettingStartedRouteImport } from './routes/docs.getting-started'
-import { Route as DocsExamplesRouteImport } from './routes/docs.examples'
-import { Route as DocsApiRouteImport } from './routes/docs.api'
 import { Route as BlogQrPhishingGuideRouteImport } from './routes/blog.qr-phishing-guide'
+import { Route as BlogScanQrCodeFromPhotoRouteImport } from './routes/blog.scan-qr-code-from-photo'
+import { Route as DocsIndexRouteImport } from './routes/docs.index'
+import { Route as DocsApiRouteImport } from './routes/docs.api'
+import { Route as DocsExamplesRouteImport } from './routes/docs.examples'
+import { Route as DocsGettingStartedRouteImport } from './routes/docs.getting-started'
+import { Route as DocsSafetyLayerRouteImport } from './routes/docs.safety-layer'
+import { Route as DocsSdkRouteImport } from './routes/docs.sdk'
+import { Route as FeaturesIndexRouteImport } from './routes/features.index'
+import { Route as FeaturesPhishingDetectionRouteImport } from './routes/features.phishing-detection'
+import { Route as FeaturesPrivacyFirstRouteImport } from './routes/features.privacy-first'
+import { Route as FeaturesQrDetectionRouteImport } from './routes/features.qr-detection'
+import { Route as UseCasesIndexRouteImport } from './routes/use-cases.index'
+import { Route as UseCasesDocumentsRouteImport } from './routes/use-cases.documents'
+import { Route as UseCasesEcommerceRouteImport } from './routes/use-cases.ecommerce'
+import { Route as UseCasesEventsRouteImport } from './routes/use-cases.events'
+import { Route as UseCasesPaymentsRouteImport } from './routes/use-cases.payments'
+import { Route as VsAwsRekognitionRouteImport } from './routes/vs.aws-rekognition'
+import { Route as VsGoogleVisionRouteImport } from './routes/vs.google-vision'
 
-const SupportRoute = SupportRouteImport.update({
-  id: '/support',
-  path: '/support',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ScannerRoute = ScannerRouteImport.update({
-  id: '/scanner',
-  path: '/scanner',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PricingRoute = PricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AppRoute = AppRouteImport.update({
-  id: '/app',
-  path: '/app',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -60,24 +47,29 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UseCasesIndexRoute = UseCasesIndexRouteImport.update({
-  id: '/use-cases/',
-  path: '/use-cases/',
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FeaturesIndexRoute = FeaturesIndexRouteImport.update({
-  id: '/features/',
-  path: '/features/',
+const ReviewsRoute = ReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DocsIndexRoute = DocsIndexRouteImport.update({
-  id: '/docs/',
-  path: '/docs/',
+const ScannerRoute = ScannerRouteImport.update({
+  id: '/scanner',
+  path: '/scanner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportRoute = SupportRouteImport.update({
+  id: '/support',
+  path: '/support',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -85,44 +77,49 @@ const BlogIndexRoute = BlogIndexRouteImport.update({
   path: '/blog/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const VsGoogleVisionRoute = VsGoogleVisionRouteImport.update({
-  id: '/vs/google-vision',
-  path: '/vs/google-vision',
+const BlogQrPhishingGuideRoute = BlogQrPhishingGuideRouteImport.update({
+  id: '/blog/qr-phishing-guide',
+  path: '/blog/qr-phishing-guide',
   getParentRoute: () => rootRouteImport,
 } as any)
-const VsAwsRekognitionRoute = VsAwsRekognitionRouteImport.update({
-  id: '/vs/aws-rekognition',
-  path: '/vs/aws-rekognition',
+const BlogScanQrCodeFromPhotoRoute = BlogScanQrCodeFromPhotoRouteImport.update({
+  id: '/blog/scan-qr-code-from-photo',
+  path: '/blog/scan-qr-code-from-photo',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UseCasesPaymentsRoute = UseCasesPaymentsRouteImport.update({
-  id: '/use-cases/payments',
-  path: '/use-cases/payments',
+const DocsIndexRoute = DocsIndexRouteImport.update({
+  id: '/docs/',
+  path: '/docs/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UseCasesEventsRoute = UseCasesEventsRouteImport.update({
-  id: '/use-cases/events',
-  path: '/use-cases/events',
+const DocsApiRoute = DocsApiRouteImport.update({
+  id: '/docs/api',
+  path: '/docs/api',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UseCasesEcommerceRoute = UseCasesEcommerceRouteImport.update({
-  id: '/use-cases/ecommerce',
-  path: '/use-cases/ecommerce',
+const DocsExamplesRoute = DocsExamplesRouteImport.update({
+  id: '/docs/examples',
+  path: '/docs/examples',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UseCasesDocumentsRoute = UseCasesDocumentsRouteImport.update({
-  id: '/use-cases/documents',
-  path: '/use-cases/documents',
+const DocsGettingStartedRoute = DocsGettingStartedRouteImport.update({
+  id: '/docs/getting-started',
+  path: '/docs/getting-started',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FeaturesQrDetectionRoute = FeaturesQrDetectionRouteImport.update({
-  id: '/features/qr-detection',
-  path: '/features/qr-detection',
+const DocsSafetyLayerRoute = DocsSafetyLayerRouteImport.update({
+  id: '/docs/safety-layer',
+  path: '/docs/safety-layer',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FeaturesPrivacyFirstRoute = FeaturesPrivacyFirstRouteImport.update({
-  id: '/features/privacy-first',
-  path: '/features/privacy-first',
+const DocsSdkRoute = DocsSdkRouteImport.update({
+  id: '/docs/sdk',
+  path: '/docs/sdk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeaturesIndexRoute = FeaturesIndexRouteImport.update({
+  id: '/features/',
+  path: '/features/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FeaturesPhishingDetectionRoute =
@@ -131,34 +128,49 @@ const FeaturesPhishingDetectionRoute =
     path: '/features/phishing-detection',
     getParentRoute: () => rootRouteImport,
   } as any)
-const DocsSdkRoute = DocsSdkRouteImport.update({
-  id: '/docs/sdk',
-  path: '/docs/sdk',
+const FeaturesPrivacyFirstRoute = FeaturesPrivacyFirstRouteImport.update({
+  id: '/features/privacy-first',
+  path: '/features/privacy-first',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DocsSafetyLayerRoute = DocsSafetyLayerRouteImport.update({
-  id: '/docs/safety-layer',
-  path: '/docs/safety-layer',
+const FeaturesQrDetectionRoute = FeaturesQrDetectionRouteImport.update({
+  id: '/features/qr-detection',
+  path: '/features/qr-detection',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DocsGettingStartedRoute = DocsGettingStartedRouteImport.update({
-  id: '/docs/getting-started',
-  path: '/docs/getting-started',
+const UseCasesIndexRoute = UseCasesIndexRouteImport.update({
+  id: '/use-cases/',
+  path: '/use-cases/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DocsExamplesRoute = DocsExamplesRouteImport.update({
-  id: '/docs/examples',
-  path: '/docs/examples',
+const UseCasesDocumentsRoute = UseCasesDocumentsRouteImport.update({
+  id: '/use-cases/documents',
+  path: '/use-cases/documents',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DocsApiRoute = DocsApiRouteImport.update({
-  id: '/docs/api',
-  path: '/docs/api',
+const UseCasesEcommerceRoute = UseCasesEcommerceRouteImport.update({
+  id: '/use-cases/ecommerce',
+  path: '/use-cases/ecommerce',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogQrPhishingGuideRoute = BlogQrPhishingGuideRouteImport.update({
-  id: '/blog/qr-phishing-guide',
-  path: '/blog/qr-phishing-guide',
+const UseCasesEventsRoute = UseCasesEventsRouteImport.update({
+  id: '/use-cases/events',
+  path: '/use-cases/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UseCasesPaymentsRoute = UseCasesPaymentsRouteImport.update({
+  id: '/use-cases/payments',
+  path: '/use-cases/payments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VsAwsRekognitionRoute = VsAwsRekognitionRouteImport.update({
+  id: '/vs/aws-rekognition',
+  path: '/vs/aws-rekognition',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VsGoogleVisionRoute = VsGoogleVisionRouteImport.update({
+  id: '/vs/google-vision',
+  path: '/vs/google-vision',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -167,9 +179,11 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/app': typeof AppRoute
   '/pricing': typeof PricingRoute
+  '/reviews': typeof ReviewsRoute
   '/scanner': typeof ScannerRoute
   '/support': typeof SupportRoute
   '/blog/qr-phishing-guide': typeof BlogQrPhishingGuideRoute
+  '/blog/scan-qr-code-from-photo': typeof BlogScanQrCodeFromPhotoRoute
   '/docs/api': typeof DocsApiRoute
   '/docs/examples': typeof DocsExamplesRoute
   '/docs/getting-started': typeof DocsGettingStartedRoute
@@ -194,9 +208,11 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/app': typeof AppRoute
   '/pricing': typeof PricingRoute
+  '/reviews': typeof ReviewsRoute
   '/scanner': typeof ScannerRoute
   '/support': typeof SupportRoute
   '/blog/qr-phishing-guide': typeof BlogQrPhishingGuideRoute
+  '/blog/scan-qr-code-from-photo': typeof BlogScanQrCodeFromPhotoRoute
   '/docs/api': typeof DocsApiRoute
   '/docs/examples': typeof DocsExamplesRoute
   '/docs/getting-started': typeof DocsGettingStartedRoute
@@ -222,9 +238,11 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/app': typeof AppRoute
   '/pricing': typeof PricingRoute
+  '/reviews': typeof ReviewsRoute
   '/scanner': typeof ScannerRoute
   '/support': typeof SupportRoute
   '/blog/qr-phishing-guide': typeof BlogQrPhishingGuideRoute
+  '/blog/scan-qr-code-from-photo': typeof BlogScanQrCodeFromPhotoRoute
   '/docs/api': typeof DocsApiRoute
   '/docs/examples': typeof DocsExamplesRoute
   '/docs/getting-started': typeof DocsGettingStartedRoute
@@ -251,9 +269,11 @@ export interface FileRouteTypes {
     | '/about'
     | '/app'
     | '/pricing'
+    | '/reviews'
     | '/scanner'
     | '/support'
     | '/blog/qr-phishing-guide'
+    | '/blog/scan-qr-code-from-photo'
     | '/docs/api'
     | '/docs/examples'
     | '/docs/getting-started'
@@ -278,9 +298,11 @@ export interface FileRouteTypes {
     | '/about'
     | '/app'
     | '/pricing'
+    | '/reviews'
     | '/scanner'
     | '/support'
     | '/blog/qr-phishing-guide'
+    | '/blog/scan-qr-code-from-photo'
     | '/docs/api'
     | '/docs/examples'
     | '/docs/getting-started'
@@ -305,9 +327,11 @@ export interface FileRouteTypes {
     | '/about'
     | '/app'
     | '/pricing'
+    | '/reviews'
     | '/scanner'
     | '/support'
     | '/blog/qr-phishing-guide'
+    | '/blog/scan-qr-code-from-photo'
     | '/docs/api'
     | '/docs/examples'
     | '/docs/getting-started'
@@ -333,9 +357,11 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AppRoute: typeof AppRoute
   PricingRoute: typeof PricingRoute
+  ReviewsRoute: typeof ReviewsRoute
   ScannerRoute: typeof ScannerRoute
   SupportRoute: typeof SupportRoute
   BlogQrPhishingGuideRoute: typeof BlogQrPhishingGuideRoute
+  BlogScanQrCodeFromPhotoRoute: typeof BlogScanQrCodeFromPhotoRoute
   DocsApiRoute: typeof DocsApiRoute
   DocsExamplesRoute: typeof DocsExamplesRoute
   DocsGettingStartedRoute: typeof DocsGettingStartedRoute
@@ -358,32 +384,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/support': {
-      id: '/support'
-      path: '/support'
-      fullPath: '/support'
-      preLoaderRoute: typeof SupportRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/scanner': {
-      id: '/scanner'
-      path: '/scanner'
-      fullPath: '/scanner'
-      preLoaderRoute: typeof ScannerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pricing': {
-      id: '/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof PricingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/app': {
-      id: '/app'
-      path: '/app'
-      fullPath: '/app'
-      preLoaderRoute: typeof AppRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -393,32 +398,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/use-cases/': {
-      id: '/use-cases/'
-      path: '/use-cases'
-      fullPath: '/use-cases/'
-      preLoaderRoute: typeof UseCasesIndexRouteImport
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/features/': {
-      id: '/features/'
-      path: '/features'
-      fullPath: '/features/'
-      preLoaderRoute: typeof FeaturesIndexRouteImport
+    '/reviews': {
+      id: '/reviews'
+      path: '/reviews'
+      fullPath: '/reviews'
+      preLoaderRoute: typeof ReviewsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/docs/': {
-      id: '/docs/'
-      path: '/docs'
-      fullPath: '/docs/'
-      preLoaderRoute: typeof DocsIndexRouteImport
+    '/scanner': {
+      id: '/scanner'
+      path: '/scanner'
+      fullPath: '/scanner'
+      preLoaderRoute: typeof ScannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support': {
+      id: '/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof SupportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -428,95 +440,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/vs/google-vision': {
-      id: '/vs/google-vision'
-      path: '/vs/google-vision'
-      fullPath: '/vs/google-vision'
-      preLoaderRoute: typeof VsGoogleVisionRouteImport
+    '/blog/qr-phishing-guide': {
+      id: '/blog/qr-phishing-guide'
+      path: '/blog/qr-phishing-guide'
+      fullPath: '/blog/qr-phishing-guide'
+      preLoaderRoute: typeof BlogQrPhishingGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/vs/aws-rekognition': {
-      id: '/vs/aws-rekognition'
-      path: '/vs/aws-rekognition'
-      fullPath: '/vs/aws-rekognition'
-      preLoaderRoute: typeof VsAwsRekognitionRouteImport
+    '/blog/scan-qr-code-from-photo': {
+      id: '/blog/scan-qr-code-from-photo'
+      path: '/blog/scan-qr-code-from-photo'
+      fullPath: '/blog/scan-qr-code-from-photo'
+      preLoaderRoute: typeof BlogScanQrCodeFromPhotoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/use-cases/payments': {
-      id: '/use-cases/payments'
-      path: '/use-cases/payments'
-      fullPath: '/use-cases/payments'
-      preLoaderRoute: typeof UseCasesPaymentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/use-cases/events': {
-      id: '/use-cases/events'
-      path: '/use-cases/events'
-      fullPath: '/use-cases/events'
-      preLoaderRoute: typeof UseCasesEventsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/use-cases/ecommerce': {
-      id: '/use-cases/ecommerce'
-      path: '/use-cases/ecommerce'
-      fullPath: '/use-cases/ecommerce'
-      preLoaderRoute: typeof UseCasesEcommerceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/use-cases/documents': {
-      id: '/use-cases/documents'
-      path: '/use-cases/documents'
-      fullPath: '/use-cases/documents'
-      preLoaderRoute: typeof UseCasesDocumentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/features/qr-detection': {
-      id: '/features/qr-detection'
-      path: '/features/qr-detection'
-      fullPath: '/features/qr-detection'
-      preLoaderRoute: typeof FeaturesQrDetectionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/features/privacy-first': {
-      id: '/features/privacy-first'
-      path: '/features/privacy-first'
-      fullPath: '/features/privacy-first'
-      preLoaderRoute: typeof FeaturesPrivacyFirstRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/features/phishing-detection': {
-      id: '/features/phishing-detection'
-      path: '/features/phishing-detection'
-      fullPath: '/features/phishing-detection'
-      preLoaderRoute: typeof FeaturesPhishingDetectionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/docs/sdk': {
-      id: '/docs/sdk'
-      path: '/docs/sdk'
-      fullPath: '/docs/sdk'
-      preLoaderRoute: typeof DocsSdkRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/docs/safety-layer': {
-      id: '/docs/safety-layer'
-      path: '/docs/safety-layer'
-      fullPath: '/docs/safety-layer'
-      preLoaderRoute: typeof DocsSafetyLayerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/docs/getting-started': {
-      id: '/docs/getting-started'
-      path: '/docs/getting-started'
-      fullPath: '/docs/getting-started'
-      preLoaderRoute: typeof DocsGettingStartedRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/docs/examples': {
-      id: '/docs/examples'
-      path: '/docs/examples'
-      fullPath: '/docs/examples'
-      preLoaderRoute: typeof DocsExamplesRouteImport
+    '/docs/': {
+      id: '/docs/'
+      path: '/docs'
+      fullPath: '/docs/'
+      preLoaderRoute: typeof DocsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs/api': {
@@ -526,11 +468,109 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsApiRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/blog/qr-phishing-guide': {
-      id: '/blog/qr-phishing-guide'
-      path: '/blog/qr-phishing-guide'
-      fullPath: '/blog/qr-phishing-guide'
-      preLoaderRoute: typeof BlogQrPhishingGuideRouteImport
+    '/docs/examples': {
+      id: '/docs/examples'
+      path: '/docs/examples'
+      fullPath: '/docs/examples'
+      preLoaderRoute: typeof DocsExamplesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/getting-started': {
+      id: '/docs/getting-started'
+      path: '/docs/getting-started'
+      fullPath: '/docs/getting-started'
+      preLoaderRoute: typeof DocsGettingStartedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/safety-layer': {
+      id: '/docs/safety-layer'
+      path: '/docs/safety-layer'
+      fullPath: '/docs/safety-layer'
+      preLoaderRoute: typeof DocsSafetyLayerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/sdk': {
+      id: '/docs/sdk'
+      path: '/docs/sdk'
+      fullPath: '/docs/sdk'
+      preLoaderRoute: typeof DocsSdkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/features/': {
+      id: '/features/'
+      path: '/features'
+      fullPath: '/features/'
+      preLoaderRoute: typeof FeaturesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/features/phishing-detection': {
+      id: '/features/phishing-detection'
+      path: '/features/phishing-detection'
+      fullPath: '/features/phishing-detection'
+      preLoaderRoute: typeof FeaturesPhishingDetectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/features/privacy-first': {
+      id: '/features/privacy-first'
+      path: '/features/privacy-first'
+      fullPath: '/features/privacy-first'
+      preLoaderRoute: typeof FeaturesPrivacyFirstRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/features/qr-detection': {
+      id: '/features/qr-detection'
+      path: '/features/qr-detection'
+      fullPath: '/features/qr-detection'
+      preLoaderRoute: typeof FeaturesQrDetectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/use-cases/': {
+      id: '/use-cases/'
+      path: '/use-cases'
+      fullPath: '/use-cases/'
+      preLoaderRoute: typeof UseCasesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/use-cases/documents': {
+      id: '/use-cases/documents'
+      path: '/use-cases/documents'
+      fullPath: '/use-cases/documents'
+      preLoaderRoute: typeof UseCasesDocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/use-cases/ecommerce': {
+      id: '/use-cases/ecommerce'
+      path: '/use-cases/ecommerce'
+      fullPath: '/use-cases/ecommerce'
+      preLoaderRoute: typeof UseCasesEcommerceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/use-cases/events': {
+      id: '/use-cases/events'
+      path: '/use-cases/events'
+      fullPath: '/use-cases/events'
+      preLoaderRoute: typeof UseCasesEventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/use-cases/payments': {
+      id: '/use-cases/payments'
+      path: '/use-cases/payments'
+      fullPath: '/use-cases/payments'
+      preLoaderRoute: typeof UseCasesPaymentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vs/aws-rekognition': {
+      id: '/vs/aws-rekognition'
+      path: '/vs/aws-rekognition'
+      fullPath: '/vs/aws-rekognition'
+      preLoaderRoute: typeof VsAwsRekognitionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vs/google-vision': {
+      id: '/vs/google-vision'
+      path: '/vs/google-vision'
+      fullPath: '/vs/google-vision'
+      preLoaderRoute: typeof VsGoogleVisionRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -541,9 +581,11 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AppRoute: AppRoute,
   PricingRoute: PricingRoute,
+  ReviewsRoute: ReviewsRoute,
   ScannerRoute: ScannerRoute,
   SupportRoute: SupportRoute,
   BlogQrPhishingGuideRoute: BlogQrPhishingGuideRoute,
+  BlogScanQrCodeFromPhotoRoute: BlogScanQrCodeFromPhotoRoute,
   DocsApiRoute: DocsApiRoute,
   DocsExamplesRoute: DocsExamplesRoute,
   DocsGettingStartedRoute: DocsGettingStartedRoute,
