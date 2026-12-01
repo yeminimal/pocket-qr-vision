@@ -35,7 +35,11 @@ export const primaryNav: { label: string; to?: string; items?: NavItem[] }[] = [
         to: "/features/phishing-detection",
         description: "Check links before you click",
       },
-      { label: "Privacy First", to: "/features/privacy-first", description: "Nothing leaves your device" },
+      {
+        label: "Privacy First",
+        to: "/features/privacy-first",
+        description: "Nothing leaves your device",
+      },
     ],
   },
   {
@@ -79,6 +83,7 @@ export const footerColumns: { title: string; items: NavItem[] }[] = [
     title: "Company",
     items: [
       { label: "About", to: "/about" },
+      { label: "Reviews", to: "/reviews" },
       { label: "Blog", to: "/blog" },
       { label: "Support", to: "/support" },
       { label: "vs Google Vision", to: "/vs/google-vision" },

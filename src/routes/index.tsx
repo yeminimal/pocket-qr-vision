@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Scanner } from "@/components/qr/Scanner";
 import { Sections, type Section } from "@/components/site/Sections";
+import { productHuntComments, productHuntUrl } from "@/content/product-hunt-reviews";
 import { faqJsonLd, seo, SITE_URL } from "@/lib/site";
 
 const TITLE = "Seeqr - Scan Any QR Code from an Image, Free & Private";
@@ -13,8 +14,14 @@ const sections: Section[] = [
     heading: "How it works",
     sub: "One action. No account, no install.",
     items: [
-      { title: "Upload an image", body: "Drag a screenshot in or pick a JPG, PNG or WebP from your device." },
-      { title: "Decode on device", body: "Seeqr reads the pixels in your browser - the file never leaves your phone." },
+      {
+        title: "Upload an image",
+        body: "Drag a screenshot in or pick a JPG, PNG or WebP from your device.",
+      },
+      {
+        title: "Decode on device",
+        body: "Seeqr reads the pixels in your browser - the file never leaves your phone.",
+      },
       { title: "Verify and act", body: "Review the destination, then copy, open or share it." },
     ],
   },
@@ -23,24 +30,62 @@ const sections: Section[] = [
     heading: "Why people use Seeqr",
     sub: "Built for the phones and connections most QR tools ignore.",
     items: [
-      { icon: "upload", title: "No camera needed", body: "Read codes from screenshots, chat forwards and PDFs.", to: "/features/qr-detection" },
-      { icon: "shield", title: "Phishing checks", body: "See the real destination and risk signals before you tap.", to: "/features/phishing-detection" },
-      { icon: "lock", title: "Fully private", body: "Decoding happens locally. Nothing is uploaded or stored.", to: "/features/privacy-first" },
-      { icon: "bolt", title: "Tiny and fast", body: "Loads on slow networks and runs on entry-level devices." },
+      {
+        icon: "upload",
+        title: "No camera needed",
+        body: "Read codes from screenshots, chat forwards and PDFs.",
+        to: "/features/qr-detection",
+      },
+      {
+        icon: "shield",
+        title: "Phishing checks",
+        body: "See the real destination and risk signals before you tap.",
+        to: "/features/phishing-detection",
+      },
+      {
+        icon: "lock",
+        title: "Fully private",
+        body: "Decoding happens locally. Nothing is uploaded or stored.",
+        to: "/features/privacy-first",
+      },
+      {
+        icon: "bolt",
+        title: "Tiny and fast",
+        body: "Loads on slow networks and runs on entry-level devices.",
+      },
       { icon: "clock", title: "Offline capable", body: "Keeps decoding once the page has loaded." },
-      { icon: "upload", title: "Multiple codes", body: "Find and list several QR codes from the same photo." },
+      {
+        icon: "upload",
+        title: "Multiple codes",
+        body: "Find and list several QR codes from the same photo.",
+      },
     ],
   },
   {
     type: "faq",
     heading: "Frequently asked questions",
     items: [
-      { q: "Is Seeqr free?", a: "Yes. In-browser scanning is unlimited and free, with no account required." },
-      { q: "Do I need to install anything?", a: "No. Seeqr is a web page - open it and scan. You can also install it as an app and share images straight to it." },
-      { q: "Are my images uploaded?", a: "No. The image is decoded in your browser and never sent to a server." },
+      {
+        q: "Is Seeqr free?",
+        a: "Yes. In-browser scanning is unlimited and free, with no account required.",
+      },
+      {
+        q: "Do I need to install anything?",
+        a: "No. Seeqr is a web page - open it and scan. You can also install it as an app and share images straight to it.",
+      },
+      {
+        q: "Are my images uploaded?",
+        a: "No. The image is decoded in your browser and never sent to a server.",
+      },
       { q: "Which files can I use?", a: "JPG, PNG and WebP images up to 10 MB." },
-      { q: "Does it work without internet?", a: "Yes, once the page has loaded decoding continues offline." },
-      { q: "Can one photo contain several codes?", a: "Yes. Seeqr finds multiple QR codes in one image and lists each result separately." },
+      {
+        q: "Does it work without internet?",
+        a: "Yes, once the page has loaded decoding continues offline.",
+      },
+      {
+        q: "Can one photo contain several codes?",
+        a: "Yes. Seeqr finds multiple QR codes in one image and lists each result separately.",
+      },
     ],
   },
 ];
@@ -53,12 +98,31 @@ export const Route = createFileRoute("/")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "WebApplication",
+          "@type": "SoftwareApplication",
           name: "Seeqr",
           url: SITE_URL,
+          description:
+            "Decode QR codes from images in your browser. URL safety checks use local heuristics and do not guarantee that a destination is safe.",
           applicationCategory: "UtilitiesApplication",
-          operatingSystem: "Any",
+          operatingSystem: "Web browser",
+          featureList: [
+            "Decode QR codes from image files in the browser",
+            "Scan up to five images per batch",
+            "No account required",
+            "Local heuristic URL risk checks",
+            "Continue decoding offline after the page has loaded",
+          ],
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "Seeqr",
+          url: SITE_URL,
+          description: "A browser-based QR code scanner for images, with local URL risk checks.",
         }),
       },
       ...faqJsonLd(sections),
@@ -113,8 +177,43 @@ function Home() {
         </p>
       </section>
 
-      {/* Content Sections */}
       <Sections sections={sections} />
+      <section
+        aria-labelledby="testimonials-heading"
+        className="mx-auto max-w-6xl px-4 py-12 sm:py-16"
+      >
+        <div className="mb-8 max-w-2xl">
+          <h2
+            id="testimonials-heading"
+            className="text-2xl font-light leading-tight tracking-tight sm:text-3xl"
+          >
+            What people are saying
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+            Selected comments shared on{" "}
+            <a
+              href={productHuntUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary underline underline-offset-4"
+            >
+              Product Hunt
+            </a>
+            .
+          </p>
+        </div>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {productHuntComments.map((comment) => (
+            <li key={comment.author} className="rounded-xl glass-panel p-6">
+              <blockquote className="text-sm leading-relaxed text-muted-foreground">
+                “{comment.text}”
+              </blockquote>
+              <p className="mt-4 text-sm font-medium text-foreground">{comment.author}</p>
+              <p className="text-xs text-muted-foreground">Product Hunt commenter</p>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }
