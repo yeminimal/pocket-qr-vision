@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.17"
   }
   public: {
     Tables: {
@@ -25,6 +25,7 @@ export type Database = {
           revoked: boolean
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -64,6 +65,7 @@ export type Database = {
           processing_ms: number | null
           response_status: number | null
         }
+        ComputedFields: never
         Insert: {
           api_key_id: string
           called_at?: string
@@ -99,6 +101,7 @@ export type Database = {
           id: string
           ip_last_seen: unknown
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           device_fingerprint?: string | null
@@ -126,6 +129,7 @@ export type Database = {
           threat_report_id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           feedback_type: string
@@ -171,6 +175,7 @@ export type Database = {
           status: string
           use_case: string | null
         }
+        ComputedFields: never
         Insert: {
           company_name: string
           contact_name: string
@@ -208,6 +213,7 @@ export type Database = {
           scan_id: string
           upload_order: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           decoded_url?: string | null
@@ -251,6 +257,7 @@ export type Database = {
           source: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           file_count?: number
@@ -292,6 +299,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           current_period_end?: string | null
@@ -346,6 +354,7 @@ export type Database = {
           structure_findings: Json | null
           structure_score: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           data_sources?: Json | null
@@ -399,6 +408,7 @@ export type Database = {
           max_uploads_per_scan: number
           tier: Database["public"]["Enums"]["subscription_tier"]
         }
+        ComputedFields: never
         Insert: {
           api_calls_per_month?: number | null
           api_rate_limit_per_second?: number | null
@@ -430,7 +440,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      current_session_fingerprint: { Args: never; Returns: string }
+      current_session_fingerprint: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
     }
     Enums: {
       subscription_status:
