@@ -1,0 +1,1 @@
+Use Nitro's Vercel Build Output API for Vercel deployments; do not set `outputDirectory` in `vercel.json`, because it can bypass the generated server-function routing and leave the app blank.
