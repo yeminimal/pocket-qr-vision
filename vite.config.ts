@@ -7,7 +7,7 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
-  nitro: process.env.VERCEL ? { preset: "vercel" } : true,
+  nitro: process.env.VERCEL ? { preset: "vercel", renderer: { handler: "./src/renderer.ts" } } : true,
   tanstackStart: {
     server: { entry: "server" },
     prerender: { enabled: false, autoStaticPathsDiscovery: false },
