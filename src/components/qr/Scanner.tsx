@@ -127,7 +127,9 @@ export function Scanner() {
   return (
     <div className="w-full space-y-6">
       <div aria-live="polite" className="space-y-6">
-        {phase.kind !== "done" && <Dropzone onFiles={addFiles} disabled={scanning} />}
+        {phase.kind !== "done" && (
+          <Dropzone onFiles={addFiles} selectedFiles={files} disabled={scanning} />
+        )}
 
         {phase.kind !== "done" && (
           <FilePreviewGrid files={files} onRemove={removeFile} disabled={scanning} />
