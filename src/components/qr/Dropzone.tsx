@@ -1,4 +1,4 @@
-import { useRef, useState, type DragEvent } from "react";
+import { useId, useState, type DragEvent } from "react";
 import { Upload } from "lucide-react";
 import { ACCEPTED_TYPES, MAX_FILES } from "@/lib/qr/validate";
 
@@ -8,12 +8,10 @@ interface DropzoneProps {
 }
 
 export function Dropzone({ onFiles, disabled }: DropzoneProps) {
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputId = useId();
   const [hover, setHover] = useState(false);
 
-  const pick = () => inputRef.current?.click();
-
-  const onDrop = (e: DragEvent<HTMLDivElement>) => {
+  const onDrop = (e: DragEvent<HTMLLabelElement>) => {
     e.preventDefault();
     setHover(false);
     if (disabled) return;
@@ -22,18 +20,9 @@ export function Dropzone({ onFiles, disabled }: DropzoneProps) {
   };
 
   return (
-    <div
-      role="button"
-      tabIndex={0}
-      aria-label={`Upload up to ${MAX_FILES} images with QR codes`}
+    <label
+      htmlFor={inputId}
       aria-disabled={disabled}
-      onClick={pick}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          pick();
-        }
-      }}
       onDragOver={(e) => {
         e.preventDefault();
         setHover(true);
@@ -44,7 +33,7 @@ export function Dropzone({ onFiles, disabled }: DropzoneProps) {
         "group mx-auto flex cursor-pointer flex-col items-center justify-center gap-5",
         "min-h-[200px] w-full rounded-2xl border-2 border-dashed p-8 text-center sm:h-[300px] sm:max-w-[300px] lg:h-[400px] lg:max-w-[400px]",
         "transition-all duration-300 ease-out",
-        "focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none",
+        "focus-within:ring-ring focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-offset-background focus-within:outline-none",
         hover
           ? "border-primary bg-accent shadow-[0_0_0_4px_color-mix(in_oklab,var(--color-primary)_18%,transparent)]"
           : "border-border hover:border-input hover:bg-accent/60",
@@ -52,9 +41,11 @@ export function Dropzone({ onFiles, disabled }: DropzoneProps) {
       ].join(" ")}
     >
       <input
-        ref={inputRef}
+        id={inputId}
         type="file"
         multiple
+        disabled={disabled}
+        aria-label={`Upload up to ${MAX_FILES} images with QR codes`}
         accept={ACCEPTED_TYPES.join(",")}
         className="sr-only"
         onChange={(e) => {
@@ -72,6 +63,6 @@ export function Dropzone({ onFiles, disabled }: DropzoneProps) {
           JPG, PNG, WEBP. 10MB per file.
         </p>
       </div>
-    </div>
+    </label>
   );
 }
